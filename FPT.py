@@ -67,8 +67,6 @@ for i in range(1, 12):
 images_saw = []
 for i in range(1, 9):
     images_saw.append(pygame.image.load("saw" + str(i) + ".png").convert_alpha())
-
-image_jump=('jump.png')
 # ------------------ LOAD FONT ------------------
 gamefont = pygame.font.Font("minecraft.ttf", 32)
 
@@ -82,7 +80,7 @@ jump_sound.set_volume(0.5)
 saw_sound.set_volume(0.5)
 death_sound.set_volume(0.5)
 
-# ------------------ ANIMATION INDICES ------------------
+# ------------------ ANIMATION SETUP ------------------
 frog_index = 0
 saw_index = 0
 
@@ -96,15 +94,14 @@ while running:
 
         # Play sounds on key press
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_SPACE:
+            if event.key == pygame.K_SPACE: #dude i forgot how to move images does this count
                 jump_sound.play()
-                screen.blit('jump.png',(400,200))
             if event.key == pygame.K_s: #i mean its either this or the buzzing sound goes on forever
                 saw_sound.play()
-            if event.key == pygame.K_d: #i cant die yet
+            if event.key == pygame.K_d: #i cant die so uh
                 death_sound.play()
 
-    screen.fill((255, 255, 255))
+    screen.fill((255, 255, 255))#makes background white 
 
     # Animate frog
     frog_index += 0.1  # slower animation
