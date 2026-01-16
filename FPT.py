@@ -43,29 +43,83 @@ Features Added Beyond Level 3 Requirements:
 • 
 -----------------------------------------------------------------------------
 '''
+#bru i forget all the normal functions over snow day i slept too much
+import pygame
 
 
+pygame.init()
+pygame.mixer.init()
 
-# *********SETUP**********
+screen = pygame.display.set_mode((1000, 667))
+pygame.display.set_caption("Game")
 
+clock = pygame.time.Clock()
+FPS = 60
+running = True
 
+# ------------------ LOAD IMAGES ------------------
+# Frogman idle animation
+images_frogman = []
+for i in range(1, 12):
+    images_frogman.append(pygame.image.load("idle" + str(i) + ".png").convert_alpha())
 
-# *********GAME LOOP**********
+# Saw animation
+images_saw = []
+for i in range(1, 9):
+    images_saw.append(pygame.image.load("saw" + str(i) + ".png").convert_alpha())
 
+image_jump=('jump.png')
+# ------------------ LOAD FONT ------------------
+gamefont = pygame.font.Font("minecraft.ttf", 32)
 
+# ------------------ LOAD SOUNDS ------------------
+jump_sound = pygame.mixer.Sound("jump.wav")
+saw_sound = pygame.mixer.Sound("buzz.wav")
+death_sound = pygame.mixer.Sound("death.wav")
 
+# adjust volume
+jump_sound.set_volume(0.5)
+saw_sound.set_volume(0.5)
+death_sound.set_volume(0.5)
 
-    # *********EVENTS**********
+# ------------------ ANIMATION INDICES ------------------
+frog_index = 0
+saw_index = 0
 
-   
-    #PUT YOUR MOUSE/KEYBOARD EVENTS HERE
-   
-    # *********GAME LOGIC**********
-   
-    #PUT YOUR GAME LOGIN HERE FOR EACH GAMESTATE
-   
-    # *********DRAW THE FRAME**********
+# ------------------ GAME LOOP ------------------
+while running:
+    clock.tick(FPS)
 
-    #PUT YOUR DRAWING, IMAGE PLACEMENT, BLIT ETC.. COMMANDS HERE FOR EACH GAMESTATE'''
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-    # *********SHOW THE FRAME TO THE USER**********
+        # Play sounds on key press
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                jump_sound.play()
+                screen.blit('jump.png',(400,200))
+            if event.key == pygame.K_s: #i mean its either this or the buzzing sound goes on forever
+                saw_sound.play()
+            if event.key == pygame.K_d: #i cant die yet
+                death_sound.play()
+
+    screen.fill((255, 255, 255))
+
+    # Animate frog
+    frog_index += 0.1  # slower animation
+    if frog_index >= len(images_frogman):
+        frog_index = 0
+
+    # Animate saw
+    saw_index += 0.2  # faster animation
+    if saw_index >= len(images_saw):
+        saw_index = 0
+
+    # Draw animations
+    screen.blit(images_frogman[int(frog_index)], (400, 300))
+    screen.blit(images_saw[int(saw_index)], (600, 300))
+
+    pygame.display.update()
+
+pygame.quit()
